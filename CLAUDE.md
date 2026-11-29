@@ -1,0 +1,32 @@
+# Forged Legends — info site
+
+Public business site for **Forged Legends**, a brand of **Lu Core LLC** (Michigan LLC).
+Product: personalized metal engraved collectible cards, playing-card size (~2.5 × 3.5 in).
+Each person receives **2 randomly selected cards**; designs come in different rarities and can't be chosen.
+Delivery 2–3 weeks. All sales final (no refunds). Contact: lucorellc1@gmail.com
+
+Payments happen on the separate checkout site, the `lucorellc1/lus-checkout` repo. This site has no payment code.
+
+## Files
+Static HTML/CSS, no build step. Deploys on Vercel as-is.
+- `index.html`: home (hero, how it works, card details, gallery, pricing, FAQ, footer)
+- `policies.html`: shipping, refunds, terms of sale, privacy
+- `site.css`: all styles
+- `fonts/`: self-hosted **Cinzel** (headings) and **Manrope** (body)
+- `logo.svg` / `logo.png`: gold hexagon FL monogram with flames (also the favicon)
+- `images/`: card photos go here
+
+## Rules for content
+Everything on this site must describe the real business accurately. It's reviewed by payment processors
+(Stripe, Coinbase). Don't add invented testimonials, reviews, company history, stock photos of products
+that aren't the owner's, or addresses the business doesn't use.
+
+## Prices (must match the checkout site's `lib/tiers.js`)
+Solo $120 · Group of 2–3 $95 · 4–6 $90 · 7–9 $85 · 10–19 $80 · 20+ $75 (per person).
+
+## Open to-dos
+- **Card photos:** owner will send real photos. Add them to `images/` and list them in `const PHOTOS = [` in `index.html`.
+  The Gallery section stays hidden until at least one photo is listed.
+- **Checkout link:** replace `https://YOUR-CHECKOUT-SITE.vercel.app` in `CHECKOUT_URL` in both `index.html` and `policies.html`.
+- Suggested to the owner, not yet decided: replacements for cards damaged or lost in shipping; publishing rarity odds.
+- Possible custom domain: `forgedlegends.com` (and `shop.forgedlegends.com` for checkout); then switch contact email to the domain.
