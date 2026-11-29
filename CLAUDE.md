@@ -25,8 +25,9 @@ that aren't the owner's, or addresses the business doesn't use.
 Solo $120 · Group of 2–3 $95 · 4–6 $90 · 7–9 $85 · 10–19 $80 · 20+ $75 (per person).
 
 ## Open to-dos
-- **Card photos:** owner will send real photos. Add them to `images/` and list them in `const PHOTOS = [` in `index.html`.
-  The Gallery section stays hidden until at least one photo is listed.
+- **Card photos:** the Gallery currently shows 4 cards cropped from one AI-generated design image (Nov 2026),
+  not photos of produced cards. Replace or add real photos when the owner has them: put files in `images/`
+  and list them in `const PHOTOS = [` in `index.html`. The Gallery hides itself if the list is empty.
 - **Checkout link:** replace `https://YOUR-CHECKOUT-SITE.vercel.app` in `CHECKOUT_URL` in both `index.html` and `policies.html`.
 - Suggested to the owner, not yet decided: replacements for cards damaged or lost in shipping; publishing rarity odds.
 - Possible custom domain: `forgedlegends.com` (and `shop.forgedlegends.com` for checkout); then switch contact email to the domain.
