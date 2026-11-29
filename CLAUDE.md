@@ -12,7 +12,7 @@ Static HTML/CSS, no build step. Deploys on Vercel as-is.
 - `index.html`: home (hero, how it works, card details, gallery, pricing, FAQ, footer)
 - `policies.html`: shipping, refunds, terms of sale, privacy
 - `site.css`: all styles
-- `fonts/`: self-hosted **Cinzel** (headings) and **Manrope** (body)
+- `fonts/`: self-hosted **New Rocker** (headings) and **Manrope** (body)
 - `logo.svg` / `logo.png`: gold hexagon FL monogram with flames (also the favicon)
 - `images/`: card photos go here
 
