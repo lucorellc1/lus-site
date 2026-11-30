@@ -26,7 +26,7 @@ that aren't the owner's, or addresses the business doesn't use.
 Solo $120 · Group of 2–3 $95 · 4–6 $90 · 7–9 $85 · 10–19 $80 · 20+ $75 (per person).
 
 ## Open to-dos
-- **Card photos:** The Collection currently shows 15 card designs cropped from AI-generated images (Nov 2026),
+- **Card photos:** The Collection currently shows 16 card designs cropped from AI-generated images (Nov 2026),
   not photos of produced cards. Replace or add real photos when the owner has them: put files in `images/`
   and list them in `const CARDS = [` in `collection.html` with a rarity id.
 - **Checkout link:** replace `https://YOUR-CHECKOUT-SITE.vercel.app` in `CHECKOUT_URL` in `index.html`, `collection.html` and `policies.html`.
