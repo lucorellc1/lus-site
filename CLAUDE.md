@@ -14,7 +14,7 @@ Static HTML/CSS, no build step. Deploys on Vercel as-is.
 - `policies.html`: shipping, refunds, terms of sale, privacy
 - `site.css`: all styles
 - `fonts/`: self-hosted **New Rocker** (headings) and **Manrope** (body)
-- `logo.svg` / `logo.png`: gold hexagon FL monogram with flames (also the favicon)
+- `logo.svg` / `logo.png`: gold medallion with anvil, crystal shard and FL hallmark (also the favicon)
 - `images/`: card design images for The Collection (and real card photos later)
 
 ## Rules for content
