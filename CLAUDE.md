@@ -9,7 +9,8 @@ Payments happen on the separate checkout site, the `lucorellc1/lus-checkout` rep
 
 ## Files
 Static HTML/CSS, no build step. Deploys on Vercel as-is.
-- `index.html`: home (hero, how it works, card details, gallery, pricing, FAQ, footer)
+- `index.html`: home (hero, how it works, card details, link to The Collection, pricing, FAQ, footer)
+- `collection.html`: The Collection page, card designs grouped by rarity
 - `policies.html`: shipping, refunds, terms of sale, privacy
 - `site.css`: all styles
 - `fonts/`: self-hosted **New Rocker** (headings) and **Manrope** (body)
@@ -25,9 +26,9 @@ that aren't the owner's, or addresses the business doesn't use.
 Solo $120 · Group of 2–3 $95 · 4–6 $90 · 7–9 $85 · 10–19 $80 · 20+ $75 (per person).
 
 ## Open to-dos
-- **Card photos:** the Gallery currently shows 4 cards cropped from one AI-generated design image (Nov 2026),
+- **Card photos:** The Collection currently shows 4 cards cropped from one AI-generated design image (Nov 2026),
   not photos of produced cards. Replace or add real photos when the owner has them: put files in `images/`
-  and list them in `const PHOTOS = [` in `index.html`. The Gallery hides itself if the list is empty.
-- **Checkout link:** replace `https://YOUR-CHECKOUT-SITE.vercel.app` in `CHECKOUT_URL` in both `index.html` and `policies.html`.
+  and list them in `const CARDS = [` in `collection.html` with a rarity id.
+- **Checkout link:** replace `https://YOUR-CHECKOUT-SITE.vercel.app` in `CHECKOUT_URL` in `index.html`, `collection.html` and `policies.html`.
 - Suggested to the owner, not yet decided: replacements for cards damaged or lost in shipping; publishing rarity odds.
 - Possible custom domain: `forgedlegends.com` (and `shop.forgedlegends.com` for checkout); then switch contact email to the domain.

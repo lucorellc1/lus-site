@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Collection — Forged Legends</title>
+<meta name="description" content="Forged Legends card designs, grouped by rarity: Exotic, Legendary, Limited, Super Rare, Rare and Common.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="/"><img src="/logo.svg" alt="">Forged <span>Legends</span></a>
+    <div class="nav-links">
+      <a href="/#how">How it works</a>
+      <a href="/collection.html" aria-current="page">The Collection</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn" href="#" data-checkout>Order</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="container">
+    <h1>The Collection</h1>
+    <p class="muted">Every card is engraved in metal. Your two cards are selected at random, so specific designs or rarities can't be chosen or guaranteed.</p>
+    <nav class="rarity-jump" id="rarityJump" aria-label="Rarity levels"></nav>
+  </div>
+</header>
+
+<main id="rarityList"></main>
+
+<footer class="site">
+  <div class="container">
+    <div>
+      <strong style="color:var(--text)">Forged Legends</strong><br>
+      Operated by Lu Core LLC, a Michigan limited liability company<br>
+      <a href="mailto:lucorellc1@gmail.com">lucorellc1@gmail.com</a>
+    </div>
+    <div>
+      <a href="/policies.html#shipping">Shipping</a> ·
+      <a href="/policies.html#refunds">Refunds</a> ·
+      <a href="/policies.html#terms">Terms</a> ·
+      <a href="/policies.html#privacy">Privacy</a><br>
+      © <span id="yr"></span> Lu Core LLC
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Rarity levels, highest first ----
+  const RARITIES = [
+    { id: "exotic",     name: "Exotic" },
+    { id: "legendary",  name: "Legendary" },
+    { id: "limited",    name: "Limited" },
+    { id: "super-rare", name: "Super Rare" },
+    { id: "rare",       name: "Rare" },
+    { id: "common",     name: "Common" },
+  ];
+
+  // ---- Card designs ----
+  // Put image files in the images folder, then list them here with their rarity id from above.
+  const CARDS = [
+    { src: "/images/lightning-ascendant.jpg", name: "Lightning Ascendant", rarity: "exotic" },
+    { src: "/images/pyro-ascendant.jpg",      name: "Pyro Ascendant",      rarity: "legendary" },
+    { src: "/images/forest-guardian.jpg",     name: "Forest Guardian",     rarity: "limited" },
+    { src: "/images/ice-matriarch.jpg",       name: "Ice Matriarch",       rarity: "limited" },
+  ];
+
+  const list = document.getElementById("rarityList");
+  const jump = document.getElementById("rarityJump");
+  RARITIES.forEach(r => {
+    const cards = CARDS.filter(c => c.rarity === r.id);
+
+    const a = document.createElement("a");
+    a.href = "#" + r.id; a.className = "rarity-chip r-" + r.id; a.textContent = r.name;
+    jump.appendChild(a);
+
+    const sec = document.createElement("section");
+    sec.id = r.id; sec.className = "rarity r-" + r.id;
+    sec.innerHTML = '<div class="container"><div class="rarity-head"><h2></h2><span class="count"></span></div></div>';
+    sec.querySelector("h2").textContent = r.name;
+    sec.querySelector(".count").textContent = cards.length === 1 ? "1 design" : cards.length + " designs";
+    const box = sec.querySelector(".container");
+
+    if (!cards.length) {
+      const p = document.createElement("p");
+      p.className = "muted empty"; p.textContent = "No designs at this rarity yet.";
+      box.appendChild(p);
+    } else {
+      const grid = document.createElement("div");
+      grid.className = "gallery";
+      cards.forEach(c => {
+        const f = document.createElement("figure");
+        const img = document.createElement("img");
+        img.src = c.src; img.alt = c.name + ", " + r.name + " Forged Legends card"; img.loading = "lazy";
+        img.onerror = () => f.remove();
+        const cap = document.createElement("figcaption");
+        cap.textContent = c.name;
+        f.append(img, cap);
+        grid.appendChild(f);
+      });
+      box.appendChild(grid);
+    }
+    list.appendChild(sec);
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+<script>
+  // ---- Paste your checkout site's address here once it's online ----
+  const CHECKOUT_URL = "https://YOUR-CHECKOUT-SITE.vercel.app";
+  document.querySelectorAll("[data-checkout]").forEach(a => a.href = CHECKOUT_URL);
+</script>
+</body>
+</html>

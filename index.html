@@ -15,7 +15,7 @@
     <a class="brand" href="/"><img src="/logo.svg" alt="">Forged <span>Legends</span></a>
     <div class="nav-links">
       <a href="#how">How it works</a>
-      <a href="#gallery">The Collection</a>
+      <a href="/collection.html">The Collection</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="#" data-checkout>Order</a>
@@ -62,9 +62,9 @@
   <div class="container">
     <div class="section-head">
       <h2>The Collection</h2>
-      <p class="muted">Designs from the Forged Legends collection. Every card is engraved in metal, and designs come in different rarities.</p>
+      <p class="muted">Designs from the Forged Legends collection. Every card is engraved in metal, and designs come in six rarities, from Common up to Exotic.</p>
     </div>
-    <div class="gallery" id="galleryGrid"></div>
+    <a class="btn ghost" href="/collection.html">See the collection</a>
   </div>
 </section>
 
@@ -116,25 +116,6 @@
 </footer>
 
 <script>
-  // ---- Add your card photos here ----
-  // Put the image files in the images folder, then list them below.
-  const PHOTOS = [
-    { src: "/images/pyro-ascendant.jpg", caption: "Pyro Ascendant" },
-    { src: "/images/lightning-ascendant.jpg", caption: "Lightning Ascendant" },
-    { src: "/images/forest-guardian.jpg", caption: "Forest Guardian" },
-    { src: "/images/ice-matriarch.jpg", caption: "Ice Matriarch" },
-  ];
-  const grid = document.getElementById("galleryGrid");
-  PHOTOS.forEach(p => {
-    const f = document.createElement("figure");
-    const img = document.createElement("img");
-    img.src = p.src; img.alt = p.caption || "Forged Legends metal engraved card"; img.loading = "lazy";
-    img.onerror = () => f.remove();
-    f.appendChild(img);
-    if (p.caption) { const c = document.createElement("figcaption"); c.textContent = p.caption; f.appendChild(c); }
-    grid.appendChild(f);
-  });
-  if (!PHOTOS.length) document.getElementById("gallery").hidden = true;
   document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 <script>
